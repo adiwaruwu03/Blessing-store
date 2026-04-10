@@ -1,0 +1,46 @@
+# v0 sandbox internal files
+__v0_runtime_loader.js
+__v0_devtools.tsx
+__v0_jsx-dev-runtime.ts
+.snowflake/
+.v0-trash/
+.vercel/
+next.user-config.*
+
+# Environment variables
+.env
+.env.*
+!.env.example
+!.env*.example
+
+# Credentials and local secret files
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.mobileprovision
+*secret*
+*credentials*
+service-account*.json
+firebase-admin*.json
+google-services.json
+GoogleService-Info.plist
+*.sqlite
+*.sqlite3
+*.db
+*.bak
+*.backup
+
+# Supabase local state
+supabase/.temp/
+supabase/.branches/
+supabase/config.local.toml
+
+# Common ignores
+node_modules
+.next/
+.DS_Store
+*.log
+*.tsbuildinfo
