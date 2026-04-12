@@ -162,6 +162,38 @@
     }
   }
 
+  @keyframes hero-orb-float-left {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(3%, -5%, 0) scale(1.08);
+    }
+  }
+
+  @keyframes hero-orb-float-right {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(-4%, 4%, 0) scale(1.06);
+    }
+  }
+
+  @keyframes hero-floor-pulse {
+    0%,
+    100% {
+      transform: translateX(-50%) scaleX(1);
+      opacity: 0.5;
+    }
+    50% {
+      transform: translateX(-50%) scaleX(1.08);
+      opacity: 0.72;
+    }
+  }
+
   .text-shadow-hero {
     text-shadow: 0 4px 18px rgba(0, 0, 0, 0.34), 0 1px 2px rgba(0, 0, 0, 0.5);
   }
@@ -206,12 +238,67 @@
     animation: testimonial-scroll-up 58s linear infinite;
   }
 
+  .hero-stage-glow {
+    background:
+      radial-gradient(circle at 50% 46%, rgba(224, 198, 162, 0.18), transparent 24%),
+      radial-gradient(circle at 50% 72%, rgba(199, 165, 106, 0.14), transparent 32%),
+      linear-gradient(180deg, #fffdfa 0%, #fffdfa 48%, #fff7ef 100%);
+  }
+
+  .hero-stage-grid {
+    background-image:
+      linear-gradient(rgba(179, 135, 71, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(179, 135, 71, 0.05) 1px, transparent 1px);
+    background-size: 46px 46px;
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.4), transparent 88%);
+  }
+
+  .hero-stage-orb {
+    height: 26rem;
+    width: 26rem;
+    border-radius: 9999px;
+    filter: blur(80px);
+    opacity: 0.55;
+  }
+
+  .hero-stage-orb-left {
+    left: -6rem;
+    top: 7rem;
+    background: radial-gradient(circle, rgba(243, 222, 192, 0.8) 0%, rgba(243, 222, 192, 0) 72%);
+    animation: hero-orb-float-left 12s ease-in-out infinite;
+  }
+
+  .hero-stage-orb-right {
+    right: -5rem;
+    top: 9rem;
+    background: radial-gradient(circle, rgba(232, 216, 189, 0.88) 0%, rgba(232, 216, 189, 0) 74%);
+    animation: hero-orb-float-right 14s ease-in-out infinite;
+  }
+
+  .hero-stage-floor {
+    background:
+      radial-gradient(circle, rgba(199, 165, 106, 0.22) 0%, rgba(199, 165, 106, 0.08) 38%, rgba(255, 255, 255, 0) 74%);
+    filter: blur(24px);
+    animation: hero-floor-pulse 4.8s ease-in-out infinite;
+  }
+
+  .hero-card-active {
+    box-shadow: none;
+  }
+
+  .hero-card-idle {
+    box-shadow: none;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .animate-fade-up-soft,
     .animate-testimonial-down,
     .animate-testimonial-up,
     .animate-testimonial-down-slow,
     .animate-testimonial-up-slow,
+    .hero-stage-orb-left,
+    .hero-stage-orb-right,
+    .hero-stage-floor,
     .animate-delay-1,
     .animate-delay-2,
     .animate-delay-3,

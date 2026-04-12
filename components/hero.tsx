@@ -1,65 +1,117 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
 import { useLanguage } from '@/lib/language-context';
+
+const heroImages = [
+  '/hero/blazer-1-jukebox-bg-removed (1).png',
+  '/hero/blazer-1-jukebox-bg-removed.png',
+  '/hero/blazer-dress-1-jukebox-bg-removed.png',
+  '/hero/blouse-1-jukebox-bg-removed.png',
+  '/hero/dress-1-jukebox-bg-removed.png',
+  '/hero/pants-1-jukebox-bg-removed.png',
+  '/hero/shirt-1-jukebox-bg-removed.png',
+  '/hero/trousers-1-jukebox-bg-removed.png',
+];
 
 export function Hero() {
   const { t } = useLanguage();
-  const heroHighlights = [
-    { value: 'Premium', label: t('premiumQuality') },
-    { value: 'Personal', label: t('personalService') },
-    { value: 'Timeless', label: t('elegantDesigns') },
-  ];
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % heroImages.length);
+    }, 3200);
+
+    return () => window.clearInterval(interval);
+  }, []);
 
   return (
-    <section className="relative isolate min-h-[calc(100svh-4rem)] overflow-hidden bg-[#f7efe3]">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(212,175,122,0.22),transparent_28%),radial-gradient(circle_at_85%_18%,rgba(255,255,255,0.38),transparent_22%),linear-gradient(180deg,rgba(255,249,240,0.1),rgba(29,22,17,0.28))]" />
-      <div className="absolute inset-0">
-        <Image
-          src="/utama.jpeg"
-          alt="Premium Fashion"
-          fill
-          className="object-cover object-top"
-          sizes="100vw"
-          priority
-        />
-      </div>
+    <section className="relative isolate overflow-hidden bg-[#fffdfa]">
+      <div className="hero-stage-glow absolute inset-0" />
+      <div className="hero-stage-grid absolute inset-0 opacity-50" />
+      <div className="hero-stage-orb hero-stage-orb-left absolute" />
+      <div className="hero-stage-orb hero-stage-orb-right absolute" />
 
-      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(17,12,9,0.92)_0%,rgba(17,12,9,0.72)_28%,rgba(17,12,9,0.34)_56%,rgba(17,12,9,0.12)_82%,rgba(17,12,9,0.04)_100%)]" />
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,8,6,0.32)_0%,rgba(10,8,6,0.08)_24%,rgba(10,8,6,0.14)_56%,rgba(10,8,6,0.42)_100%)]" />
-      <div className="absolute left-0 top-0 h-full w-full max-w-[62rem] bg-[radial-gradient(circle_at_16%_34%,rgba(0,0,0,0.54),transparent_54%)]" />
-      <div className="absolute left-0 top-0 h-full w-full max-w-[46rem] bg-[linear-gradient(90deg,rgba(36,24,17,0.38),rgba(36,24,17,0.06)_72%,transparent_100%)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_74%_20%,rgba(215,171,104,0.12),transparent_22%),radial-gradient(circle_at_85%_82%,rgba(255,244,224,0.08),transparent_18%)]" />
-      <div className="absolute inset-x-0 bottom-0 h-44 bg-[linear-gradient(180deg,transparent_0%,rgba(12,10,8,0.52)_100%)]" />
+      <div className="relative mx-auto flex max-w-7xl flex-col items-center justify-center px-4 py-4 sm:px-6 sm:py-5 lg:px-8 lg:py-6">
+        <div className="relative flex w-full items-center justify-center">
+          <div className="relative w-full max-w-[860px] [perspective:1220px]">
+            <div className="hero-stage-floor pointer-events-none absolute left-1/2 top-1/2 h-[9vw] w-[46vw] max-h-[62px] max-w-[380px] -translate-x-1/2 translate-y-[4.9rem] rounded-full" />
 
-      <div className="relative mx-auto flex min-h-[calc(100svh-4rem)] max-w-7xl items-start px-4 pt-4 pb-8 sm:px-6 sm:pt-5 sm:pb-10 lg:px-8 lg:pt-6 lg:pb-12">
-        <div className="w-full">
-          <div className="max-w-3xl space-y-7 pt-2 text-white sm:pt-3 lg:pt-4">
-            <div className="space-y-5">
-              <h1 className="text-shadow-hero font-editorial max-w-3xl text-5xl font-medium leading-[0.9] text-balance md:text-7xl xl:text-[5.6rem]">
-                {t('heroTitle')}
-              </h1>
-              <p className="text-shadow-soft max-w-2xl text-lg leading-8 text-white/92 md:text-xl">
-                {t('heroSubtitle')}
-              </p>
+            <div className="relative mx-auto aspect-square w-full max-w-[290px] sm:max-w-[340px] lg:max-w-[380px]">
+              {heroImages.map((src, index) => {
+                const offset = (index - currentIndex + heroImages.length) % heroImages.length;
+                const mirroredOffset = offset > heroImages.length / 2 ? offset - heroImages.length : offset;
+                const distance = Math.abs(mirroredOffset);
+                const isActive = distance === 0;
+                const isVisible = distance <= 1;
+
+                const translateX = isMobile ? mirroredOffset * 54 : mirroredOffset * 172;
+                const rotateY = isMobile ? mirroredOffset * -14 : mirroredOffset * -18;
+                const scale = isActive ? 1 : 0.84;
+                const opacity = isActive ? 1 : isVisible ? 0.22 : 0;
+                const zIndex = heroImages.length - distance;
+
+                return (
+                  <div
+                    key={src}
+                    className="absolute inset-0 flex items-center justify-center transition-all duration-700 ease-out"
+                    style={{
+                      transform: `translateX(${translateX}px) translateZ(${isActive ? 0 : -distance * 56}px) rotateY(${rotateY}deg) scale(${scale})`,
+                      opacity,
+                      zIndex,
+                      pointerEvents: isVisible ? 'auto' : 'none',
+                    }}
+                  >
+                    <div
+                      className={`relative aspect-square w-[52vw] max-w-[290px] overflow-hidden rounded-[1.5rem] border border-transparent bg-transparent shadow-none transition-all duration-700 sm:max-w-[340px] lg:max-w-[380px] ${
+                        isActive ? 'hero-card-active' : 'hero-card-idle'
+                      }`}
+                    >
+                      <Image
+                        src={src}
+                        alt="Koleksi Blessing Store"
+                        fill
+                        priority={index < 2}
+                        sizes="(max-width: 768px) 52vw, 380px"
+                        className="object-contain object-center p-1 sm:p-2 md:p-3"
+                      />
+                    </div>
+                  </div>
+                );
+              })}
             </div>
+          </div>
+        </div>
 
-            <div className="grid max-w-[16.5rem] gap-2.5 pt-4 sm:max-w-xl md:max-w-2xl md:gap-4 md:pt-5 md:grid-cols-3">
-              {heroHighlights.map((item) => (
-                <div
-                  key={item.label}
-                  className="w-fit min-w-[13.25rem] rounded-[1.45rem] border border-white/10 bg-[linear-gradient(135deg,rgba(52,38,28,0.5),rgba(89,68,50,0.28))] px-3.5 py-2.5 shadow-[0_20px_40px_rgba(0,0,0,0.2)] backdrop-blur-md md:w-auto md:min-w-0 md:rounded-3xl md:px-5 md:py-4"
-                >
-                  <p className="text-[10px] uppercase tracking-[0.18em] text-[#e6ceb0] md:text-[11px] md:tracking-[0.22em]">
-                    {item.value}
-                  </p>
-                  <p className="text-shadow-soft mt-1 text-[14px] font-medium text-white/96 md:mt-2 md:text-base">
-                    {item.label}
-                  </p>
-                </div>
-              ))}
-            </div>
+        <div className="mx-auto mt-2 flex max-w-sm flex-col items-center text-center">
+          <p className="max-w-sm text-[10px] leading-5 text-[#5f5548] sm:text-[11px]">
+            {t('heroSubtitle')}
+          </p>
+
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+            {heroImages.map((_, index) => (
+              <button
+                key={index}
+                type="button"
+                onClick={() => setCurrentIndex(index)}
+                className={`h-2 rounded-full transition-all duration-300 ${
+                  index === currentIndex ? 'w-8 bg-[#b38747]' : 'w-2 bg-[#d8c5aa] hover:bg-[#c9af86]'
+                }`}
+                aria-label={`Tampilkan slide ${index + 1}`}
+              />
+            ))}
           </div>
         </div>
       </div>

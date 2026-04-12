@@ -27,7 +27,7 @@ export function CategoryPageContent({ gender, products }: CategoryPageContentPro
 
   return (
     <main className="min-h-screen bg-white">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
+      <div className="mx-auto max-w-7xl px-4 pt-6 pb-3 sm:px-6 sm:pt-7 sm:pb-4 lg:px-8">
         <div className="flex flex-wrap justify-center gap-2">
           <button
             onClick={() => setSelectedCategory(null)}
@@ -56,7 +56,7 @@ export function CategoryPageContent({ gender, products }: CategoryPageContentPro
         </div>
       </div>
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+      <div className="mx-auto max-w-7xl px-4 pt-2 pb-10 sm:px-6 sm:pt-3 sm:pb-12 lg:px-8">
         {filteredProducts.length > 0 ? (
           <div className="grid grid-cols-4 gap-2 sm:gap-4 md:grid-cols-4 md:gap-4 lg:grid-cols-5 lg:gap-4">
             {filteredProducts.map((product) => (

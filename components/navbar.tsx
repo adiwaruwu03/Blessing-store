@@ -25,14 +25,14 @@ export function Navbar() {
   };
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-border/70 bg-[rgba(252,248,241,0.92)] backdrop-blur-xl">
+    <nav className="sticky top-0 z-50 bg-[rgba(255,253,250,0.96)] backdrop-blur-xl">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid h-16 grid-cols-[1fr_auto] items-center md:grid-cols-[1fr_auto_1fr]">
           <Link href="/" className="flex items-center gap-2 justify-self-start">
             <span className="font-editorial text-[2rem] leading-none text-primary">BlesshingMore</span>
           </Link>
 
-          <div className="hidden md:flex items-center justify-self-center gap-2 rounded-full border border-[#eadfce] bg-white/50 p-1 shadow-sm">
+          <div className="hidden md:flex items-center justify-self-center gap-2 rounded-full border border-[#efe6d8] bg-[rgba(255,253,250,0.9)] p-1 shadow-[0_10px_30px_rgba(123,96,67,0.06)]">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -49,7 +49,7 @@ export function Navbar() {
           </div>
 
           <div className="flex items-center justify-self-end gap-4">
-            <div className="flex items-center gap-2 rounded-full border border-border/70 bg-white/70 px-3 py-1.5 text-sm shadow-sm">
+            <div className="flex items-center gap-2 rounded-full border border-[#efe6d8] bg-[rgba(255,253,250,0.92)] px-3 py-1.5 text-sm shadow-[0_8px_24px_rgba(123,96,67,0.05)]">
               <button
                 onClick={() => setLanguage('id')}
                 className={`transition-colors ${
