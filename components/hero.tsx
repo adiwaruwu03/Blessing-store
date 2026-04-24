@@ -5,7 +5,6 @@ import Image from 'next/image';
 import { useLanguage } from '@/lib/language-context';
 
 const heroImages = [
-  '/hero/blazer-1-jukebox-bg-removed (1).png',
   '/hero/blazer-1-jukebox-bg-removed.png',
   '/hero/blazer-dress-1-jukebox-bg-removed.png',
   '/hero/blouse-1-jukebox-bg-removed.png',
@@ -75,9 +74,8 @@ export function Hero() {
                     }}
                   >
                     <div
-                      className={`relative aspect-square w-[52vw] max-w-[290px] overflow-hidden rounded-[1.5rem] border border-transparent bg-transparent shadow-none transition-all duration-700 sm:max-w-[340px] lg:max-w-[380px] ${
-                        isActive ? 'hero-card-active' : 'hero-card-idle'
-                      }`}
+                      className={`relative aspect-square w-[52vw] max-w-[290px] overflow-hidden rounded-[1.5rem] border border-transparent bg-transparent shadow-none transition-all duration-700 sm:max-w-[340px] lg:max-w-[380px] ${isActive ? 'hero-card-active' : 'hero-card-idle'
+                        }`}
                     >
                       <Image
                         src={src}
@@ -106,9 +104,8 @@ export function Hero() {
                 key={index}
                 type="button"
                 onClick={() => setCurrentIndex(index)}
-                className={`h-2 rounded-full transition-all duration-300 ${
-                  index === currentIndex ? 'w-8 bg-[#b38747]' : 'w-2 bg-[#d8c5aa] hover:bg-[#c9af86]'
-                }`}
+                className={`h-2 rounded-full transition-all duration-300 ${index === currentIndex ? 'w-8 bg-[#b38747]' : 'w-2 bg-[#d8c5aa] hover:bg-[#c9af86]'
+                  }`}
                 aria-label={`Tampilkan slide ${index + 1}`}
               />
             ))}

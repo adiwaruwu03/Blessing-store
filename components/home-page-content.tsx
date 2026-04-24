@@ -102,7 +102,7 @@ export function HomePageContent({ featuredProducts }: HomePageContentProps) {
   }, []);
 
   return (
-    <main>
+    <main className="pb-32 md:pb-0">
       <Hero />
       <FeaturedSection products={featuredProducts} />
 
@@ -121,7 +121,7 @@ export function HomePageContent({ featuredProducts }: HomePageContentProps) {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 md:gap-5">
             {[
               {
                 title: t('premiumQuality'),
@@ -142,25 +142,25 @@ export function HomePageContent({ featuredProducts }: HomePageContentProps) {
                 description: t('elegantDesc'),
                 tone: 'from-[#edd8c6] via-[#fbf1e6] to-[#fffaf3]',
                 accent: 'Elegance',
-                offset: 'md:translate-y-14',
+                offset: 'md:translate-y-14 col-span-2 md:col-span-1',
               },
             ].map((feature, idx) => (
               <div
                 key={feature.title}
-                className={`group rounded-[2.2rem] border border-[#ead8bd] bg-gradient-to-br ${feature.tone} p-7 shadow-[0_24px_70px_rgba(101,73,35,0.08)] transition duration-300 hover:-translate-y-1 ${feature.offset}`}
+                className={`group rounded-[1.5rem] md:rounded-[2.2rem] border border-[#ead8bd] bg-gradient-to-br ${feature.tone} p-4 md:p-7 shadow-[0_15px_40px_rgba(101,73,35,0.06)] transition duration-300 hover:-translate-y-1 ${feature.offset}`}
               >
-                <div className="flex items-start justify-between gap-4">
-                  <div className="inline-flex rounded-full border border-[#dbc49c] bg-[#fffaf2]/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#b38747]">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="inline-flex rounded-full border border-[#dbc49c] bg-[#fffaf2]/90 px-2 py-0.5 text-[9px] md:px-3 md:py-1 md:text-[11px] font-semibold uppercase tracking-[0.18em] text-[#b38747]">
                     {feature.accent}
                   </div>
-                  <div className="font-editorial text-4xl leading-none text-[#b38747]/35">0{idx + 1}</div>
+                  <div className="font-editorial text-2xl md:text-4xl leading-none text-[#b38747]/35">0{idx + 1}</div>
                 </div>
 
-                <div className="mt-16 space-y-4">
-                  <h3 className="font-editorial text-3xl font-medium leading-tight text-[#2c241d]">
+                <div className="mt-8 md:mt-16 space-y-2 md:space-y-4">
+                  <h3 className="font-editorial text-xl md:text-3xl font-medium leading-tight text-[#2c241d]">
                     {feature.title}
                   </h3>
-                  <p className="text-sm leading-8 text-[#6f604f] md:text-base">{feature.description}</p>
+                  <p className="text-[11px] leading-relaxed text-[#6f604f] md:text-base md:leading-8 line-clamp-3 md:line-clamp-none">{feature.description}</p>
                 </div>
               </div>
             ))}
@@ -204,7 +204,7 @@ export function HomePageContent({ featuredProducts }: HomePageContentProps) {
               </div>
 
               <div className="space-y-4">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-[0_28px_70px_rgba(0,0,0,0.10)]">
+                <div className="relative aspect-[3/2] sm:aspect-[4/5] overflow-hidden rounded-[1.5rem] md:rounded-[2rem] shadow-[0_15px_40px_rgba(0,0,0,0.10)]">
                   <video
                     src={editorialVideo}
                     autoPlay
@@ -224,7 +224,7 @@ export function HomePageContent({ featuredProducts }: HomePageContentProps) {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-7">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 md:gap-7">
               {editorialPhotos.map((photo, index) => {
                 const featuredTile = index === 0 || index === 3;
                 const staggeredOffset = index === 1 || index === 4;
@@ -233,11 +233,11 @@ export function HomePageContent({ featuredProducts }: HomePageContentProps) {
                   <div
                     key={photo.src}
                     className={`group ${
-                      featuredTile ? 'sm:col-span-2' : ''
+                      featuredTile ? 'col-span-2' : 'col-span-1'
                     } ${staggeredOffset ? 'md:translate-y-6' : ''}`}
                   >
                     <div
-                      className={`relative overflow-hidden rounded-[2rem] shadow-[0_28px_70px_rgba(0,0,0,0.10)] ${
+                      className={`relative overflow-hidden rounded-[1.2rem] md:rounded-[2rem] shadow-[0_15px_40px_rgba(0,0,0,0.08)] ${
                         featuredTile ? 'aspect-[16/10]' : 'aspect-[4/5]'
                       }`}
                     >
@@ -248,12 +248,12 @@ export function HomePageContent({ featuredProducts }: HomePageContentProps) {
                         className="object-cover transition duration-500 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.04)_0%,rgba(0,0,0,0.32)_100%)]" />
-                      <div className="absolute inset-x-0 bottom-0 p-5 md:p-6">
+                      <div className="absolute inset-x-0 bottom-0 p-3 md:p-6">
                         <div className="space-y-3">
-                          <div className="inline-flex max-w-full rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.18em] text-white backdrop-blur-sm">
+                          <div className="inline-flex max-w-full rounded-full border border-white/20 bg-white/10 px-2 py-0.5 text-[9px] font-medium uppercase tracking-[0.12em] text-white backdrop-blur-sm md:px-3 md:py-1 md:text-[11px] md:tracking-[0.18em]">
                             {photo.label}
                           </div>
-                          <p className="max-w-md text-sm leading-7 text-white/88">
+                          <p className="max-w-md text-[10px] leading-relaxed text-white/90 md:text-sm md:leading-7">
                             {photo.note}
                           </p>
                         </div>
@@ -447,19 +447,19 @@ export function HomePageContent({ featuredProducts }: HomePageContentProps) {
                 />
               </div>
 
-              <div className="flex flex-col justify-between gap-6 p-8 md:p-10">
-                <div className="space-y-5">
-                  <div className="inline-flex w-fit items-center gap-2 rounded-full bg-primary/10 px-4 py-2 text-sm font-medium text-primary">
-                    <MapPin className="h-4 w-4" />
+              <div className="flex flex-col justify-between gap-4 p-5 md:p-10">
+                <div className="space-y-4 md:space-y-5">
+                  <div className="inline-flex w-fit items-center gap-2 rounded-full bg-primary/10 px-3 py-1.5 md:px-4 md:py-2 text-[11px] md:text-sm font-medium text-primary">
+                    <MapPin className="h-3.5 w-3.5 md:h-4 md:w-4" />
                     {t('location')}
                   </div>
 
-                  <div className="space-y-3">
-                    <h3 className="text-2xl font-semibold text-foreground">BlesshingMore</h3>
-                    <p className="text-lg text-muted-foreground">{t('locationDesc')}</p>
+                  <div className="space-y-2 md:space-y-3">
+                    <h3 className="text-xl md:text-2xl font-semibold text-foreground">BlesshingMore</h3>
+                    <p className="text-sm md:text-lg text-muted-foreground">{t('locationDesc')}</p>
                   </div>
 
-                  <div className="rounded-3xl bg-[#faf6ef] p-5 text-sm leading-7 text-muted-foreground">
+                  <div className="rounded-2xl md:rounded-3xl bg-[#faf6ef] p-4 md:p-5 text-xs md:text-sm leading-relaxed md:leading-7 text-muted-foreground">
                     {t('locationCardNote')}
                   </div>
                 </div>
@@ -468,10 +468,10 @@ export function HomePageContent({ featuredProducts }: HomePageContentProps) {
                   href={mapsUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex w-fit items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-medium text-white transition hover:bg-foreground/90"
+                  className="inline-flex w-fit items-center gap-2 rounded-full bg-foreground px-5 py-2.5 md:px-6 md:py-3 text-[11px] md:text-sm font-medium text-white transition hover:bg-foreground/90"
                 >
                   {t('openInMaps')}
-                  <ExternalLink className="h-4 w-4" />
+                  <ExternalLink className="h-3.5 w-3.5 md:h-4 md:w-4" />
                 </a>
               </div>
             </div>

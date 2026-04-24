@@ -17,7 +17,7 @@ export function ProductCard({ product }: ProductCardProps) {
   return (
     <Link href={`/product/${product.id}`} className="block h-full">
       <div className="group relative flex h-full flex-col overflow-hidden rounded-[1.2rem] bg-secondary transition-transform duration-300 hover:scale-[1.02]">
-        <div className="relative h-24 w-full overflow-hidden bg-gray-200 sm:h-52 md:h-64">
+        <div className="relative aspect-square w-full overflow-hidden bg-gray-200 sm:h-52 md:h-64 sm:aspect-auto">
           <Image
             src={imageSrc}
             alt={product.name}
@@ -31,19 +31,19 @@ export function ProductCard({ product }: ProductCardProps) {
           ) : null}
         </div>
 
-        <div className="flex flex-1 flex-col space-y-1 p-1.5 sm:p-4">
+        <div className="flex flex-1 flex-col space-y-1 p-3 sm:p-4">
           <span className="inline-block w-fit rounded-full bg-white px-1.5 py-0.5 text-[8px] font-semibold text-primary sm:px-3 sm:py-1 sm:text-xs">
             {getCategoryLabel(product.category, language)}
           </span>
 
-          <h3 className="line-clamp-2 text-[11px] font-semibold leading-snug text-foreground sm:text-lg">
+          <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-foreground sm:text-lg">
             {product.name}
           </h3>
 
           <p className="hidden line-clamp-2 text-xs text-muted-foreground sm:block sm:text-sm">{product.description}</p>
 
-          <div className="mt-auto border-t border-border pt-1 sm:pt-2">
-            <p className="text-[11px] font-bold leading-tight text-primary sm:text-lg">{formatPrice(product.price, language)}</p>
+          <div className="mt-auto border-t border-border pt-2 sm:pt-2">
+            <p className="text-sm font-bold leading-tight text-primary sm:text-lg">{formatPrice(product.price, language)}</p>
           </div>
 
           {product.colors.length > 0 && (
