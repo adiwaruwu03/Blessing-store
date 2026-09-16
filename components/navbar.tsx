@@ -31,7 +31,7 @@ export function Navbar() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid h-16 grid-cols-[1fr_auto] items-center md:grid-cols-[1fr_auto_1fr]">
             <Link href="/" className="flex items-center gap-2 justify-self-start">
-              <span className="font-editorial text-[2rem] leading-none text-primary">BlesshingMore</span>
+              <span className="font-editorial text-[2rem] leading-none text-primary">LIA BALAP PANCING</span>
             </Link>
 
             <div className="hidden md:flex items-center justify-self-center gap-2 rounded-full border border-[#efe6d8] bg-[rgba(255,253,250,0.9)] p-1 shadow-[0_10px_30px_rgba(123,96,67,0.06)]">
